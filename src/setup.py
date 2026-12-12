@@ -1,7 +1,9 @@
 """setup для race.py: alice(100) покупает товар(60) — денег хватает на ОДИН."""
 from decimal import Decimal
-from db import engine, Base, SessionLocal
-from models import User, Product, Order
+
+from db import Base, SessionLocal, engine
+from models import Product, User
+
 Base.metadata.drop_all(engine); Base.metadata.create_all(engine)
 with SessionLocal.begin() as s:
     s.add_all([User(email="alice@example.com", balance=Decimal("100.00")),

@@ -1,6 +1,6 @@
 """Дано. Сессия приходит извне; ни commit, ни rollback здесь нет."""
-from sqlalchemy import select
-from models import User, Product, Order
+from models import Product, User
+
 
 class UserRepository:
     def __init__(self, session): self.session = session

@@ -4,10 +4,13 @@
 """
 import threading
 from decimal import Decimal
-from sqlalchemy import select, func
+
+from sqlalchemy import func, select
+
 from db import SessionLocal
-from models import User, Order
-from services import create_order, InsufficientFundsError, OutOfStockError
+from models import Order, User
+from services import InsufficientFundsError, OutOfStockError, create_order
+
 
 def buyer(barrier, res):
     barrier.wait()

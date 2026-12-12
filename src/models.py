@@ -1,8 +1,11 @@
 """Дано. User(balance), Product(stock), Order."""
 from decimal import Decimal
+
 from sqlalchemy import ForeignKey, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from db import Base
+
 
 class User(Base):
     __tablename__ = "users"
